@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cifrador de Imágenes Flask</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+        img { max-width: 50%; margin-top: 20px; border: 1px solid #ccc; }
+        .message { color: green; margin-bottom: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Cifrador de Imágenes</h1>
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+        <!-- Eliminamos el filtro | b64encode porque la variable ya viaja codificada desde app.py -->
+        <img src="data:image/jpeg;base64,{{ image_data }}" alt="Imagen Cifrada">
+    {% endif %}
+
+    <form action="/upload" method="post" enctype="multipart/form-data" style="margin-top: 20px;">
+        <input type="file" name="file" required>
+        <button type="submit">Cifrar Imagen</button>
+    </form>
+</body>
+</html>
